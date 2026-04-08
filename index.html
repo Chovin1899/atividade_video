@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Atividade Vídeo HTML5</title>
+</head>
+<body>
+
+<h2>Exemplo de Vídeo</h2>
+
+<video id="meuVideo" controls width="400" poster="poster1.jpg">
+    <source src="video.mp4" type="video/mp4">
+    <source src="video.webm" type="video/webm">
+    Seu navegador não suporta vídeo.
+</video>
+
+<br><br>
+
+<button onclick="mostrarInfo()">Mostrar Informações</button>
+<button onclick="mudarTamanho()">Alterar Tamanho</button>
+<button onclick="trocarPoster()">Trocar Poster</button>
+<button onclick="testarTipo()">Testar Tipo</button>
+
+<script>
+let video = document.getElementById("meuVideo");
+
+function testarTipo() {
+    alert("Dimensão real do vídeo: " 
+    + video.videoWidth + "x" + video.videoHeight);
+
+    alert("Suporte MP4: " + video.canPlayType("video/mp4"));
+}
+
+function mudarTamanho() {
+    video.width = 600;
+    video.height = 350;
+}
+
+function mostrarInfo() {
+    alert(
+        "SRC: " + video.currentSrc +
+        "\nControls: " + video.controls +
+        "\nAutoplay: " + video.autoplay +
+        "\nLoop: " + video.loop +
+        "\nPoster: " + video.poster +
+        "\nID: " + video.id +
+        "\nWidth: " + video.width +
+        "\nHeight: " + video.height
+    );
+}
+
+let alternar = true;
+
+function trocarPoster() {
+    if (alternar) {
+        video.poster = "poster2.jpg";
+    } else {
+        video.poster = "poster1.jpg";
+    }
+    alternar = !alternar;
+}
+
+video.onpause = function() {
+    alert("O vídeo foi pausado!");
+};
+
+video.onended = function() {
+    alert("O vídeo terminou!");
+};
+
+</script>
+
+<video controls width="400">
+    <source src="video.mp4" type="video/mp4">
+    <track src="legenda.vtt" kind="subtitles" srclang="pt" label="Português">
+</video>
+
+</body>
+</html>
